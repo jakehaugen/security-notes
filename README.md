@@ -35,7 +35,7 @@ Product designer (ex-MetaMask / ConsenSys) moving into application security. I'v
 spent years designing how people interact with sensitive systems. Now I'm learning
 how those systems get attacked.
 
-LinkedIn: _[add your profile URL here]_
+LinkedIn: https://www.linkedin.com/in/jakehaugen/
 
 ---
 _Learning in public. Corrections and suggestions always welcome._
