@@ -1,0 +1,41 @@
+# Web Security Notes
+
+I'm a product designer learning how web apps break so I can help build ones that
+don't. These are my own writeups as I work through the
+[PortSwigger Web Security Academy](https://portswigger.net/web-security). I'm
+keeping them public to track my own progress and share what I pick up along the way.
+
+Every writeup is in my own words. I explain the vulnerability plainly, show the
+exact payloads that worked, own the mistakes I made getting there, and leave a
+reusable template at the end. If any of it helps someone else starting out, great.
+
+> Everything here is tested only inside PortSwigger's own intentionally
+> vulnerable training labs, in the authorized lab environment they provide.
+> Nothing here touches real systems.
+
+## Writeups
+
+### SQL injection
+- [UNION attack, listing the database contents](sql-injection/union-attack-listing-database-contents.md)
+- [Blind SQL injection with conditional responses](sql-injection/blind-sqli-conditional-responses.md)
+
+### Coming next
+As I get through more of the Academy, I'll add writeups under each topic:
+- `authentication/`
+- `access-control/`
+- `path-traversal/`
+- `command-injection/`
+- `xss/`
+
+## Reusable notes
+- [SQL injection payload cheatsheet](payloads/sql-injection.md)
+
+## About me
+Product designer (ex-MetaMask / ConsenSys) moving into application security. I've
+spent years designing how people interact with sensitive systems. Now I'm learning
+how those systems get attacked.
+
+LinkedIn: _[add your profile URL here]_
+
+---
+_Learning in public. Corrections and suggestions always welcome._
