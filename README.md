@@ -1,6 +1,6 @@
 # Web Security Notes
 
-I'm a product designer learning how web apps break so I can help build ones that
+I'm a [product designer](https://jakehaugen.com) learning how web apps break so I can help build ones that
 don't. These are my own writeups as I work through the
 [PortSwigger Web Security Academy](https://portswigger.net/web-security). I'm
 keeping them public to track my own progress and share what I pick up along the way.
@@ -35,6 +35,7 @@ Product designer (ex-MetaMask / ConsenSys) moving into application security. I'v
 spent years designing how people interact with sensitive systems. Now I'm learning
 how those systems get attacked.
 
+Portfolio: [jakehaugen.com](https://jakehaugen.com)  
 LinkedIn: https://www.linkedin.com/in/jakehaugen/
 
 ---
