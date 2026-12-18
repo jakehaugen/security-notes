@@ -115,8 +115,8 @@ So I click the **Length** header to sort. The handful of odd-length-out rows are
 hits. For each one I read off Payload 1 (the position) and Payload 2 (the letter),
 put the letters in order, and that's the password.
 
-**Result:** admin password `ykfl...jpfo`. Log in as `administrator` with
-it and the lab is solved.
+**Result:** the admin password drops out one character at a time (mine started
+`ykfl` and ended `jpfo`). Log in as `administrator` with it and the lab is solved.
 
 ---
 
