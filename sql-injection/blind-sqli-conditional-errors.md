@@ -268,9 +268,21 @@ this run crawl is what made it click. Something to learn next.
 
 ## How you defend against it
 
-- **Parameterized queries (prepared statements).** The real fix. Query text and
-  data are sent separately, so the cookie value is only ever a value to look up,
-  never SQL to run. No injection point because code and data never mix.
+- **Parameterized queries (prepared statements).** The real fix. Right now the app
+  builds the query by pasting the cookie straight into the string, roughly
+  `"... WHERE trackingId = '" + trackingId + "'"`, so my `CASE` payload becomes part
+  of the SQL and runs. A prepared statement sends the template with a placeholder and
+  binds the value separately:
+
+  ```java
+  PreparedStatement ps = conn.prepareStatement(
+      "SELECT * FROM tracking WHERE trackingId = ?");
+  ps.setString(1, trackingId);   // bound as data, never parsed as SQL
+  ```
+
+  Now the cookie is only ever a value compared against `trackingId`, so there is
+  nothing to break out of and no error to trigger. One caveat: binding protects
+  *values* only, not table or column names or keywords. Guard those with an allowlist.
 - **Least privilege.** The app's database account shouldn't be able to read the
   `users` table at all. A successful injection then steals less.
 - **Suppress detailed errors.** This lab is only exploitable *this way* because a
