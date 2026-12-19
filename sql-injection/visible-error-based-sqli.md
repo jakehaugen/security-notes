@@ -161,11 +161,11 @@ final confirmation that the leaked value really was the admin's.
 query, `OFFSET` to pick a different row, or `WHERE username='administrator'` if it fit
 the character budget, which here it doesn't.)
 
-![The username leak: casting `SELECT username FROM users LIMIT 1` to int makes the error echo back "administrator", confirming the first row is the admin.](visible-error-username-leak.png)
+![The username leak: casting `SELECT username FROM users LIMIT 1` to int makes the error echo back "administrator", confirming the first row is the admin.](images/visible-error-username-leak.png)
 
-![The password leak on the same row: the int-conversion error carries the administrator's password. Password redacted.](visible-error-password-leak.png)
+![The password leak on the same row: the int-conversion error carries the administrator's password. Password redacted.](images/visible-error-password-leak.png)
 
-![Logged in as administrator; the banner reads "Congratulations, you solved the lab!"](visible-error-solved.png)
+![Logged in as administrator; the banner reads "Congratulations, you solved the lab!"](images/visible-error-solved.png)
 
 ---
 

@@ -75,7 +75,7 @@ The signal isn't a red banner. It's the **status line** (and the custom error pa
 in the body). `500` means true, `200` means false. Once that flips reliably, the
 hard part is done. Everything after is swapping `1=1` for a real question.
 
-![A true condition throws a 500 with the custom error page; a false condition returns a normal 200. That difference is the entire oracle.](conditional-errors-500.png)
+![A true condition throws a 500 with the custom error page; a false condition returns a normal 200. That difference is the entire oracle.](images/conditional-errors-500.png)
 
 ---
 
@@ -157,13 +157,13 @@ position, Payload 2 tells me the character. There should be exactly one 500 per
 position (20 total). I order them 1 through 20, string the characters together, and
 that's the password.
 
-![The Intruder results sorted by status: each 500 row is a hit, with its position in Payload 1 and the matched character in Payload 2.](conditional-errors-intruder.png)
+![The Intruder results sorted by status: each 500 row is a hit, with its position in Payload 1 and the matched character in Payload 2.](images/conditional-errors-intruder.png)
 
 **Result:** the full 20-character admin password drops straight out of the sorted
 500s (mine started `ku26` and ended `8fz`). Logging in as `administrator` with it
 solves the lab.
 
-![Logged in as administrator: the lab banner flips to "Congratulations, you solved the lab!"](conditional-errors-solved.png)
+![Logged in as administrator: the lab banner flips to "Congratulations, you solved the lab!"](images/conditional-errors-solved.png)
 
 ---
 

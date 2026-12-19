@@ -66,9 +66,9 @@ TrackingId=x'%3bSELECT CASE WHEN (1=1) THEN pg_sleep(10) ELSE pg_sleep(0) END FR
 This sleeps for the admin row and runs fast for a username that doesn't exist. Now
 my oracle reads live table data, not a hardcoded constant.
 
-![WHERE username='administrator': 10,240 millis. The admin row exists, so the CASE runs and sleeps.](time-delays-admin-exists.png)
+![WHERE username='administrator': 10,240 millis. The admin row exists, so the CASE runs and sleeps.](images/time-delays-admin-exists.png)
 
-![Same payload with WHERE username='notauser': 146 millis. No matching row, so pg_sleep never runs.](time-delays-notauser.png)
+![Same payload with WHERE username='notauser': 146 millis. No matching row, so pg_sleep never runs.](images/time-delays-notauser.png)
 
 ---
 
@@ -98,7 +98,7 @@ TrackingId=x'%3bSELECT CASE WHEN (SUBSTRING(password,1,1)>'m') THEN pg_sleep(10)
 splitting the surviving range (`>'s'`, `>'w'`, `>'u'`) until it was down to one
 letter, then confirmed with `=`. Five tests and I had character one: **u**.
 
-![The confirm: SUBSTRING(password,1,1) = 'u' sleeps for 10,223 millis. Character one is u.](time-delays-char1.png)
+![The confirm: SUBSTRING(password,1,1) = 'u' sleeps for 10,223 millis. Character one is u.](images/time-delays-char1.png)
 
 Doing that by hand for all twenty characters would take a long time, so I moved
 the rest to Burp Intruder.
@@ -127,7 +127,7 @@ the rest to Burp Intruder.
    attack, so parallel requests compete for resources and muddy the response times.
    One at a time keeps each measurement clean.
 
-![The Cluster bomb setup: two payload positions in the SUBSTRING condition, pg_sleep(3), and the 36-character brute forcer charset. 20 positions times 36 guesses is 720 requests.](time-delays-intruder-setup.png)
+![The Cluster bomb setup: two payload positions in the SUBSTRING condition, pg_sleep(3), and the 36-character brute forcer charset. 20 positions times 36 guesses is 720 requests.](images/time-delays-intruder-setup.png)
 
 A note on waiting: I'm on the free Community Edition of Burp, which throttles
 Intruder. 720 requests, one at a time, with a 3 second sleep on every correct
@@ -142,7 +142,7 @@ it. Wrong guesses come back in a few hundred milliseconds. The correct ones sit 
 around 3,000ms, roughly one per position. I read Payload 1 (the position) and
 Payload 2 (the letter) off each slow row and put them in order.
 
-![The results sorted by response time. Every slow row is a correct character; its position is in Payload 1 and the letter in Payload 2. The Payload 2 column is redacted here so the writeup doesn't spell out the password.](time-delays-intruder-redacted.png)
+![The results sorted by response time. Every slow row is a correct character; its position is in Payload 1 and the letter in Payload 2. The Payload 2 column is redacted here so the writeup doesn't spell out the password.](images/time-delays-intruder-redacted.png)
 
 It wasn't perfectly clean. Two positions needed a judgment call:
 
@@ -161,7 +161,7 @@ It wasn't perfectly clean. Two positions needed a judgment call:
 **Result:** the admin password, one character at a time (mine started `uz` and
 ended `bt`, masked here). Log in as `administrator` with it:
 
-![Logged in as administrator; the lab banner reads "Congratulations, you solved the lab!"](time-delays-solved.png)
+![Logged in as administrator; the lab banner reads "Congratulations, you solved the lab!"](images/time-delays-solved.png)
 
 ---
 
