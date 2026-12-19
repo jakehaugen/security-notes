@@ -1,11 +1,10 @@
 # Visible error-based SQL injection
 
-**Lab:** PortSwigger Web Security Academy, *SQL injection: visible error-based
-injection* (Practitioner)
-**Database:** PostgreSQL
-**Injection point:** the `TrackingId` cookie
-**Goal:** leak the `administrator` password out of a verbose error message, then
-log in as them.
+**Lab:** PortSwigger Web Security Academy, *SQL injection: visible error-based injection* (Practitioner)  
+**Database:** PostgreSQL  
+**Injection point:** the `TrackingId` cookie  
+**Goal:** leak the `administrator` password out of a verbose error message, then log in as them.  
+**Solved:** December 18, 2026
 
 > Authorized PortSwigger training lab. The lab instance is randomized per session
 > and expires, so nothing here is a live secret. I'm keeping the recovered password

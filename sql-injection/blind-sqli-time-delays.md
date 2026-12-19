@@ -1,11 +1,10 @@
 # Blind SQL injection with time delays and information retrieval
 
-**Lab:** PortSwigger Web Security Academy, *SQL injection: blind, time delays and
-information retrieval* (Practitioner)
-**Database:** PostgreSQL
-**Injection point:** the `TrackingId` cookie
-**Goal:** log in as `administrator` by extracting their password, with no visible
-feedback at all, using time delays.
+**Lab:** PortSwigger Web Security Academy, *SQL injection: blind, time delays and information retrieval* (Practitioner)  
+**Database:** PostgreSQL  
+**Injection point:** the `TrackingId` cookie  
+**Goal:** log in as `administrator` by extracting their password, with no visible feedback at all, using time delays.  
+**Solved:** December 19, 2026
 
 > Authorized PortSwigger training lab. The lab instance URL and the extracted
 > password are randomized per session and expire, so neither is a real secret.

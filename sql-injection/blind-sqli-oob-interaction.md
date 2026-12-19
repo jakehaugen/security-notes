@@ -3,7 +3,8 @@
 **Lab:** PortSwigger Web Security Academy, *SQL injection: blind, out-of-band interaction* (Practitioner)  
 **Database:** Oracle  
 **Injection point:** the `TrackingId` cookie  
-**Goal:** prove the injection by making the database trigger a DNS lookup to a server I control (Burp Collaborator).
+**Goal:** prove the injection by making the database trigger a DNS lookup to a server I control (Burp Collaborator).  
+**Solved:** December 19, 2026
 
 > Authorized PortSwigger training lab. The lab instance URL and the Collaborator
 > subdomains are randomized per session and expire, so nothing here is a real
@@ -47,7 +48,7 @@ is both my target and my proof.
 
 This lab is what finally pushed me to start the Burp Suite Professional free
 trial, since Collaborator is Pro only. I wish I'd done it a lab or two earlier.
-The previous lab's Intruder brute force crawled under Community's request
+The [previous lab](blind-sqli-time-delays.md)'s Intruder brute force crawled under Community's request
 throttling, and Pro runs that without the artificial slowdown.
 
 ---

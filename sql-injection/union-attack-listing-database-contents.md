@@ -1,11 +1,10 @@
 # SQL injection UNION attack, listing the database contents
 
-**Lab:** PortSwigger Web Security Academy, *SQL injection attack, listing the
-database contents on non-Oracle databases* (Practitioner)
-**Database:** PostgreSQL
-**Injection point:** the product category filter parameter
-**Goal:** find the hidden `users` table, read its columns, and log in as
-`administrator`.
+**Lab:** PortSwigger Web Security Academy, *SQL injection attack, listing the database contents on non-Oracle databases* (Practitioner)  
+**Database:** PostgreSQL  
+**Injection point:** the product category filter parameter  
+**Goal:** find the hidden `users` table, read its columns, and log in as `administrator`.  
+**Solved:** December 17, 2026
 
 > Authorized PortSwigger training lab. Table and column names are randomized per
 > lab instance, so the ones below won't match yours.

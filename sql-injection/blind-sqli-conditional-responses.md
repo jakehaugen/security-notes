@@ -1,11 +1,10 @@
 # Blind SQL injection with conditional responses
 
-**Lab:** PortSwigger Web Security Academy, *SQL injection: blind, conditional
-responses* (Practitioner)
-**Database:** PostgreSQL
-**Injection point:** the `TrackingId` cookie
-**Goal:** log in as `administrator` by extracting their password one character at
-a time.
+**Lab:** PortSwigger Web Security Academy, *SQL injection: blind, conditional responses* (Practitioner)  
+**Database:** PostgreSQL  
+**Injection point:** the `TrackingId` cookie  
+**Goal:** log in as `administrator` by extracting their password one character at a time.  
+**Solved:** December 17, 2026
 
 > Authorized PortSwigger training lab. The lab instance URL and the extracted
 > password are randomized per session and expire, so neither is a real secret.

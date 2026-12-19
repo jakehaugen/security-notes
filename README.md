@@ -16,12 +16,12 @@ reusable template at the end. If any of it helps someone else starting out, grea
 ## Writeups
 
 ### SQL injection
-- [UNION attack, listing the database contents](sql-injection/union-attack-listing-database-contents.md)
-- [Blind SQL injection with conditional responses](sql-injection/blind-sqli-conditional-responses.md)
-- [Blind SQL injection with conditional errors](sql-injection/blind-sqli-conditional-errors.md)
-- [Visible error-based SQL injection](sql-injection/visible-error-based-sqli.md)
-- [Blind SQL injection with time delays and information retrieval](sql-injection/blind-sqli-time-delays.md)
-- [Blind SQL injection with out-of-band (OAST) interaction](sql-injection/blind-sqli-oob-interaction.md)
+- [UNION attack, listing the database contents](sql-injection/union-attack-listing-database-contents.md) (Dec 17, 2026)
+- [Blind SQL injection with conditional responses](sql-injection/blind-sqli-conditional-responses.md) (Dec 17, 2026)
+- [Blind SQL injection with conditional errors](sql-injection/blind-sqli-conditional-errors.md) (Dec 18, 2026)
+- [Visible error-based SQL injection](sql-injection/visible-error-based-sqli.md) (Dec 18, 2026)
+- [Blind SQL injection with time delays and information retrieval](sql-injection/blind-sqli-time-delays.md) (Dec 19, 2026)
+- [Blind SQL injection with out-of-band (OAST) interaction](sql-injection/blind-sqli-oob-interaction.md) (Dec 19, 2026)
 
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:

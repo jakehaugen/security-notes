@@ -1,11 +1,10 @@
 # Blind SQL injection with conditional errors
 
-**Lab:** PortSwigger Web Security Academy, *SQL injection: blind, conditional
-errors* (Practitioner)
-**Database:** Oracle
-**Injection point:** the `TrackingId` cookie
-**Goal:** log in as `administrator` by extracting their password one character at
-a time.
+**Lab:** PortSwigger Web Security Academy, *SQL injection: blind, conditional errors* (Practitioner)  
+**Database:** Oracle  
+**Injection point:** the `TrackingId` cookie  
+**Goal:** log in as `administrator` by extracting their password one character at a time.  
+**Solved:** December 18, 2026
 
 > Authorized PortSwigger training lab. The lab instance is randomized per session
 > and expires, so nothing here is a live secret. I'm keeping the recovered password
@@ -26,7 +25,7 @@ SELECT ... FROM tracking WHERE TrackingId = 'your-cookie-value'
 The cookie value drops straight into the SQL string, so I can close the quote and
 attach my own condition. Same injection, same spot.
 
-What's different is the feedback. Last lab the page gave a visible tell ("Welcome
+What's different is the feedback. [Last lab](blind-sqli-conditional-responses.md) the page gave a visible tell ("Welcome
 back" appeared or didn't); this one kills that channel on purpose. The brief says
 the app "does not respond any differently based on whether the query returns any
 rows," but also that "if the SQL query causes an error, then the application returns
