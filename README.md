@@ -20,6 +20,7 @@ reusable template at the end. If any of it helps someone else starting out, grea
 - [Blind SQL injection with conditional responses](sql-injection/blind-sqli-conditional-responses.md)
 - [Blind SQL injection with conditional errors](sql-injection/blind-sqli-conditional-errors.md)
 - [Visible error-based SQL injection](sql-injection/visible-error-based-sqli.md)
+- [Blind SQL injection with time delays and information retrieval](sql-injection/blind-sqli-time-delays.md)
 
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:
