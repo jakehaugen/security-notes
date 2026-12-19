@@ -23,6 +23,7 @@ reusable template at the end. If any of it helps someone else starting out, grea
 - [Blind SQL injection with time delays and information retrieval](sql-injection/blind-sqli-time-delays.md) (Dec 19, 2026)
 - [Blind SQL injection with out-of-band (OAST) interaction](sql-injection/blind-sqli-oob-interaction.md) (Dec 19, 2026)
 - [Blind SQL injection with out-of-band data exfiltration](sql-injection/blind-sqli-oob-data-exfiltration.md) (Dec 19, 2026)
+- [SQL injection with filter bypass via XML encoding](sql-injection/sqli-filter-bypass-xml-encoding.md) (Dec 19, 2026)
 
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:
