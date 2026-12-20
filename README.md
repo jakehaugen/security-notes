@@ -1,17 +1,19 @@
 # Web Security Notes
 
-I'm a [product designer](https://jakehaugen.com) learning how web apps break so I can help build ones that
-don't. These are my own writeups as I work through the
-[PortSwigger Web Security Academy](https://portswigger.net/web-security). I'm
-keeping them public to track my own progress and share what I pick up along the way.
+I'm a [product designer](https://jakehaugen.com) learning how web apps break so I
+can help build ones that don't, and exploring ethical hacking more broadly as I go.
+Most of these are my writeups from the
+[PortSwigger Web Security Academy](https://portswigger.net/web-security), with the
+occasional hardware experiment on my own gear. I'm keeping them public to track my
+own progress and share what I pick up along the way.
 
 Every writeup is in my own words. I explain the vulnerability plainly, show the
 exact payloads that worked, own the mistakes I made getting there, and leave a
 reusable template at the end. If any of it helps someone else starting out, great.
 
-> Everything here is tested only inside PortSwigger's own intentionally
-> vulnerable training labs, in the authorized lab environment they provide.
-> Nothing here touches real systems.
+> The web writeups here are tested only inside PortSwigger's own intentionally
+> vulnerable training labs. Any hardware experiments are done on my own devices,
+> at home. Nothing here touches anyone else's systems.
 
 ## Writeups
 
@@ -24,6 +26,9 @@ reusable template at the end. If any of it helps someone else starting out, grea
 - [Blind SQL injection with out-of-band (OAST) interaction](sql-injection/blind-sqli-oob-interaction.md) (Dec 19, 2026)
 - [Blind SQL injection with out-of-band data exfiltration](sql-injection/blind-sqli-oob-data-exfiltration.md) (Dec 19, 2026)
 - [SQL injection with filter bypass via XML encoding](sql-injection/sqli-filter-bypass-xml-encoding.md) (Dec 19, 2026)
+
+### Physical / RFID
+- [Cloning a MIFARE Classic membership card](physical/cloning-a-mifare-classic-membership-card.md) (Dec 19, 2026)
 
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:
