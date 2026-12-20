@@ -44,5 +44,18 @@ raw notes into a clean explanation. I read and edit every one before it goes up,
 and nothing gets published without my review. Using AI to learn faster is part of
 how I work, and I'd rather be open about that than pretend otherwise.
 
+## Why I learn the fundamentals by hand
+
+AI tools already find a lot of routine web bugs, and they'll keep getting better at
+it. I'm working through these labs by hand anyway, on purpose. You can't direct a
+tool well, or catch it when it's wrong, without understanding what it's doing
+underneath.
+
+The fundamentals are the ground floor. Where I'm headed is the work that doesn't
+automate well: business logic flaws, multi-step flows that break in the gaps between
+screens, and trust questions like what an AI agent should be allowed to do without
+asking a person. That's where my design background helps. I've spent years designing
+exactly those flows and approval moments from the other side.
+
 I'm a designer moving into security and learning in public. These notes are me
 thinking out loud as I go.

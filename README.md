@@ -41,6 +41,10 @@ Product designer (ex-MetaMask / ConsenSys) moving into application security. I'v
 spent years designing how people interact with sensitive systems. Now I'm learning
 how those systems get attacked.
 
+I'm learning the fundamentals by hand so I can direct and check AI tools, and go
+deep on the business logic and trust problems that don't automate.
+([More on that here.](WRITING-NOTES.md#why-i-learn-the-fundamentals-by-hand))
+
 Portfolio: [jakehaugen.com](https://jakehaugen.com)  
 LinkedIn: https://www.linkedin.com/in/jakehaugen/
 
