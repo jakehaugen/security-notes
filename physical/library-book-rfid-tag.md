@@ -49,32 +49,10 @@ The interesting part is that a library tag carries two unrelated things, and the
 
 That split is deliberate. The gate at the door has to judge hundreds of people walking through at normal speed, so it cannot afford a database call per book. It needs a dumb, instant check. The desk, which has time and a network, does the rich work. Identity and security ride on the same tag but never touch each other.
 
-```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 55, 'rankSpacing': 85}, 'themeVariables': {'edgeLabelBackground': 'transparent'}}}%%
-flowchart TB
-    subgraph TAG["The book's tag (ISO 15693)"]
-        direction LR
-        ID("Barcode<br/>identity")
-        SEC("EAS<br/>anti-theft")
-    end
-
-    ID -->|read to look up| RW("Checkout desk<br/>online")
-    RW --> CAT[("Catalog database<br/>title, due date, borrower")]
-    RW -. writes EAS .-> SEC
-
-    SEC -->|checked at the gate| GATE{"Exit gate<br/>EAS active?"}
-    GATE -->|yes| ALARM("Alarm")
-    GATE -->|no| PASS("Walk through")
-
-    classDef tag fill:#262641,stroke:#7b7bf5,stroke-width:2px,color:#eef0ff
-    classDef db fill:#1e2a3a,stroke:#5aa0e0,stroke-width:2px,color:#eaf2ff
-    classDef alarm fill:#3a2440,stroke:#d07bc0,stroke-width:2px,color:#ffeaf8
-    classDef pass fill:#203a2c,stroke:#5ec48f,stroke-width:2px,color:#eafff2
-    class ID,SEC,RW,GATE tag
-    class CAT db
-    class ALARM alarm
-    class PASS pass
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/library-tag-flow-dark.svg">
+  <img alt="Flow diagram. The book's tag holds a barcode and an EAS bit. The barcode is read at the checkout desk, which looks it up in the catalog and writes the EAS bit. The exit gate checks only the EAS bit: if it is on, the alarm sounds; if off, you walk out." src="images/library-tag-flow-light.svg">
+</picture>
 
 The barcode goes to the checkout desk and its catalog lookup. The EAS bit goes to the exit gate. The dashed line is the desk writing the EAS bit, the one place the two paths connect, and the gate only ever asks one yes-or-no question.
 
