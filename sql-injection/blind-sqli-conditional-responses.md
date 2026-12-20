@@ -44,6 +44,10 @@ Before extracting anything, I want to prove the condition is really being
 evaluated. So I send a condition that's always true, then one that's always false,
 and watch the "Welcome back" message.
 
+`xyz` is a stand-in for my real TrackingId value. I kept the real value and added
+the condition after it. Sending a literal `xyz` matches no row, so even the true
+test comes back false.
+
 ```
 TrackingId=xyz' AND '1'='1      true  -> "Welcome back" appears
 TrackingId=xyz' AND '1'='2      false -> "Welcome back" gone
@@ -147,6 +151,8 @@ Switching the operator to `=` is what makes the Intruder results readable.
 ## Reusable blind-SQLi payload block
 
 ```sql
+-- xyz = your real TrackingId value. Keep it and add the condition after it.
+
 -- 1. Confirm the yes/no oracle
 xyz' AND '1'='1
 xyz' AND '1'='2
