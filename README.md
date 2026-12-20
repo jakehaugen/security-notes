@@ -30,6 +30,7 @@ reusable template at the end. If any of it helps someone else starting out, grea
 ### Physical / RFID
 - [Cloning a MIFARE Classic membership card](physical/cloning-a-mifare-classic-membership-card.md) (Dec 19, 2026)
 - [Four of my own cards, from no security to real crypto](physical/four-cards-security-spectrum.md) (Dec 20, 2026)
+- [What a library book's RFID tag holds](physical/library-book-rfid-tag.md) (Dec 20, 2026)
 
 ### Wireless
 - [Knocking my own devices off WiFi with a deauth](wireless/deauthing-my-own-devices.md) (Dec 20, 2026)
