@@ -31,6 +31,9 @@ reusable template at the end. If any of it helps someone else starting out, grea
 - [Cloning a MIFARE Classic membership card](physical/cloning-a-mifare-classic-membership-card.md) (Dec 19, 2026)
 - [Four of my own cards, from no security to real crypto](physical/four-cards-security-spectrum.md) (Dec 20, 2026)
 
+### Wireless
+- [Knocking my own devices off WiFi with a deauth](wireless/deauthing-my-own-devices.md) (Dec 20, 2026)
+
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:
 - `authentication/`
