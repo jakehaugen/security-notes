@@ -29,7 +29,7 @@ Most of the tag is zeros. The one piece of real data, sitting near the front, is
 Here is what the read actually gives you, and the shape of each piece:
 
 | Field | What kind of value | Example (masked where it identifies) |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | UID | fixed hardware code, 8 bytes | `E0 04 …` (starts `E0` = ISO 15693, `04` = NXP; rest masked) |
 | Item barcode | text code, ASCII digits | `3302…` (14 digits; masked) |
 | AFI | one byte | `0xD7` |
@@ -50,25 +50,21 @@ The interesting part is that a library tag carries two unrelated things, and the
 That split is deliberate. The gate at the door has to judge hundreds of people walking through at normal speed, so it cannot afford a database call per book. It needs a dumb, instant check. The desk, which has time and a network, does the rich work. Identity and security ride on the same tag but never touch each other.
 
 ```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 55, 'rankSpacing': 90}, 'themeVariables': {'edgeLabelBackground': 'transparent'}}}%%
-flowchart LR
+%%{init: {'flowchart': {'nodeSpacing': 55, 'rankSpacing': 85}, 'themeVariables': {'edgeLabelBackground': 'transparent'}}}%%
+flowchart TB
     subgraph TAG["The book's tag (ISO 15693)"]
+        direction LR
         ID("Barcode<br/>identity")
         SEC("EAS<br/>anti-theft")
     end
 
-    RW("Checkout desk<br/>online")
-    CAT[("Catalog database<br/>title, due date, borrower")]
-    GATE{"Exit gate<br/>EAS active?"}
-    ALARM("Alarm")
-    PASS("Walk through")
-
-    ID -->|reads to look up| RW
-    RW --> CAT
+    ID -->|read to look up| RW("Checkout desk<br/>online")
+    RW --> CAT[("Catalog database<br/>title, due date, borrower")]
     RW -. writes EAS .-> SEC
-    SEC -->|checked at the gate| GATE
-    GATE -->|yes| ALARM
-    GATE -->|no| PASS
+
+    SEC -->|checked at the gate| GATE{"Exit gate<br/>EAS active?"}
+    GATE -->|yes| ALARM("Alarm")
+    GATE -->|no| PASS("Walk through")
 
     classDef tag fill:#262641,stroke:#7b7bf5,stroke-width:2px,color:#eef0ff
     classDef db fill:#1e2a3a,stroke:#5aa0e0,stroke-width:2px,color:#eaf2ff
@@ -80,13 +76,15 @@ flowchart LR
     class PASS pass
 ```
 
-The barcode goes left to the desk and the catalog. The security state goes right to the gate. The desk is the only thing that writes to the tag, and the gate only ever asks one yes-or-no question.
+The barcode goes to the checkout desk and its catalog lookup. The EAS bit goes to the exit gate. The dashed line is the desk writing the EAS bit, the one place the two paths connect, and the gate only ever asks one yes-or-no question.
 
 ## AFI, the "who should answer" byte
 
 AFI is the Application Family Identifier, one byte whose job is filtering. When a reader sweeps for tags, it can ask only a given family to respond. That helps in two situations. The everyday one is reading many tags at once: a whole stack of books at the desk or a full return bin, where the reader wants only its own tags and not whatever else is in range. The other is ignoring unrelated ISO 15693 tags a person happens to be carrying, like a ski pass or a laundry chip. Either way, the reader cuts the noise down to its own family.
 
 The byte splits into two halves. The high half names the family (the standard lists transport, financial, identification, item management, and so on). The low half is an application-specific sub-type. The value on this tag uses the proprietary range that sits past the standard list, which vendors are free to define, and library systems are commonly documented to repurpose AFI as a checkout flag, with one value for "on the shelf" and another for "checked out," so a handheld or a gate can read status without a database hit. I should be straight about this: I read one value on one tag and have not watched it change, so the checkout-flag behavior is something I am taking from how these systems are described, not something I confirmed on this card. The way to check it would be to read the tag again after a checkout or a return and see whether the AFI value flips.
+
+Where a library does use AFI this way, it is not just a second copy of EAS. The two can both carry a checked-out state, but they do different jobs for different machines. AFI is a status label for staff tools: a handheld doing shelf inventory, or a return sorter, reading on-shelf versus checked-out at a glance with no catalog lookup. That is handy for catching a book marked checked-out that is sitting on the shelf, misfiled or returned but never scanned in. EAS is only for the exit gate, and it only answers whether to set off the alarm. One speeds up inventory, the other stops theft at the door.
 
 ## EAS, the alarm at the door
 
