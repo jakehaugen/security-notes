@@ -29,6 +29,7 @@ reusable template at the end. If any of it helps someone else starting out, grea
 
 ### Authentication
 - [Username enumeration via different responses](authentication/username-enumeration-via-different-responses.md) (Dec 21, 2026)
+- [Username enumeration via subtly different responses](authentication/username-enumeration-via-subtly-different-responses.md) (Dec 21, 2026)
 
 ### Physical / RFID
 - [Cloning a MIFARE Classic membership card](physical/cloning-a-mifare-classic-membership-card.md) (Dec 19, 2026)
