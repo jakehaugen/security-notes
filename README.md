@@ -27,6 +27,9 @@ reusable template at the end. If any of it helps someone else starting out, grea
 - [Blind SQL injection with out-of-band data exfiltration](sql-injection/blind-sqli-oob-data-exfiltration.md) (Dec 19, 2026)
 - [SQL injection with filter bypass via XML encoding](sql-injection/sqli-filter-bypass-xml-encoding.md) (Dec 19, 2026)
 
+### Authentication
+- [Username enumeration via different responses](authentication/username-enumeration-via-different-responses.md) (Dec 21, 2026)
+
 ### Physical / RFID
 - [Cloning a MIFARE Classic membership card](physical/cloning-a-mifare-classic-membership-card.md) (Dec 19, 2026)
 - [Four of my own cards, from no security to real crypto](physical/four-cards-security-spectrum.md) (Dec 20, 2026)
@@ -37,7 +40,6 @@ reusable template at the end. If any of it helps someone else starting out, grea
 
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:
-- `authentication/`
 - `access-control/`
 - `path-traversal/`
 - `command-injection/`
