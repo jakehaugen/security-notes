@@ -37,9 +37,10 @@ still in service today.
 
 ## How the system actually works
 
-```
- My card ──tap──► Reader ──looks up the ID──► Business backend
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/mifare-clone-flow-dark.svg">
+  <img alt="The reader knows a member only by a card ID that copies perfectly, so a genuine member's card and a Flipper clone present the same account ID and the reader can't tell them apart. The reader trusts the ID, the business backend looks it up, and it resolves to that member's account with their balance and membership. I only cloned my own card; nothing here ties the ID to a person, and I did not test emulating the clone back to a reader." src="images/mifare-clone-flow-light.svg">
+</picture>
 
 - **On the card:** just an account ID, stored as plaintext. It's "protected" by
   encryption keys, but those keys are the same on every card they issue, so the
