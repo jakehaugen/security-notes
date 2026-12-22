@@ -36,6 +36,11 @@ form. It was a background tracking cookie, the kind of thing nobody thinks of as
 user input. That's exactly where this stuff hides in the real world. People
 sanitize the obvious fields and forget the plumbing.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/conditional-responses-flow-dark.svg">
+  <img alt="The yes/no oracle. A true test ('1'='1) makes the tracking lookup find a row, so the Welcome back message is shown, which means yes. A false test ('1'='2) finds no row, so the message is gone, which means no. The query result is never printed; the only signal is whether that message appears." src="images/conditional-responses-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Confirm the injection with a known-answer test
@@ -117,6 +122,11 @@ slightly different length, because the "Welcome back" content is now in the page
 So I click the **Length** header to sort. The handful of odd-length-out rows are my
 hits. For each one I read off Payload 1 (the position) and Payload 2 (the letter),
 put the letters in order, and that's the password.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/conditional-responses-extract-flow-dark.svg">
+  <img alt="Turning the one-bit oracle into the password. Each request asks SUBSTRING(password,1,1)='a', one character at a time. Burp Intruder sweeps 20 positions against 36 guesses in a cluster-bomb attack, I sort by response length so the odd-one-out rows stand out as hits, and the admin password comes out character by character: position from payload 1, letter from payload 2." src="images/conditional-responses-extract-flow-light.svg">
+</picture>
 
 **Result:** the admin password drops out one character at a time (mine started
 `ykfl` and ended `jpfo`). Log in as `administrator` with it and the lab is solved.
