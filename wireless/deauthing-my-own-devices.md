@@ -42,6 +42,11 @@ My smart lock is a Nest x Yale, and I wanted to see if I could knock it offline.
 
 The lock is not a WiFi device. It talks to a small box called the Nest Connect over Thread, a separate low-power radio, and the Connect bridges to WiFi on 2.4 GHz. Marauder only sees WiFi, so the lock itself never appears in the station list. The Connect does.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/deauth-flow-dark.svg">
+  <img alt="How the phone app reaches the lock, and where the attack cuts it. Every command goes through the bridge: the phone app over the internet to the home router, the router over 2.4 GHz WiFi to the Nest Connect, and the Connect over Thread to the smart lock, which is not on WiFi itself. A Flipper with a dev board forges deauth frames on my own 2.4 GHz network and knocks the Nest Connect offline, so app control drops. The board is 2.4 GHz only, so 5 GHz devices are out of reach, and app control comes back 15 to 30 seconds after the attack stops." src="images/deauth-flow-light.svg">
+</picture>
+
 So I targeted the Connect:
 
 1. **Select station** on the Nest Connect (the Google/Nest device on 2.4 GHz).
