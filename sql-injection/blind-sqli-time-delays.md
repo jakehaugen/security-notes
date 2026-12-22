@@ -29,6 +29,11 @@ when it's false, and I read the answer off the clock. Slow response means true,
 fast means false. That single bit, delivered through timing instead of content, is
 enough to read the whole admin password.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/time-delays-flow-dark.svg">
+  <img alt="The timing oracle. A CASE expression calls pg_sleep only when my condition is true, so a true test holds the HTTP response for a few seconds and a false test returns instantly. Nothing is printed; slow versus fast is the only yes/no signal." src="images/time-delays-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Prove I can trigger a delay (and fingerprint the database)
@@ -105,6 +110,11 @@ the rest to Burp Intruder.
 ---
 
 ## Step 5. Automate the rest with Burp Intruder
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/time-delays-extract-flow-dark.svg">
+  <img alt="Turning the timing oracle into the password. Each request asks SUBSTRING(password,1,1)='a', one character at a time. Burp Intruder sweeps the positions in a cluster-bomb attack with pg_sleep(3), I sort by response time so the slow rows stand out as hits, and the admin password comes out one character at a time, one request at a time to keep the timing clean." src="images/time-delays-extract-flow-light.svg">
+</picture>
 
 1. Send the request to **Intruder**.
 2. Switch the comparison to `=` (an exact match, so a hit means I found the exact

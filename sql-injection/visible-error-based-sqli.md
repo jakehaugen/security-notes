@@ -35,6 +35,11 @@ ERROR: invalid input syntax for type integer: "the-actual-string"
 
 So the whole attack is: make the password the thing it tries and fails to convert.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/visible-error-leak-flow-dark.svg">
+  <img alt="The leak. Casting the password to an integer forces a conversion that fails, and PostgreSQL quotes the value it choked on right back in the error message, so the password reads straight off the page with no character-by-character guessing." src="images/visible-error-leak-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Confirm the injection and read the error
@@ -92,6 +97,11 @@ Here's the catch that cost me the most time. This lab caps the length of the tra
 cookie (around 60 characters). If the payload is too long, it gets silently truncated
 before it reaches the database, and you get a confusing syntax error instead of your
 result. My payload plus the original tracking ID was well over the limit.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/visible-error-flow-dark.svg">
+  <img alt="Fitting the payload. The tracking cookie is cut at about 60 characters, so naming the administrator directly does not fit. Instead I drop the original tracking id and target the first row with LIMIT 1, leaking the username to confirm it is the admin and then the password." src="images/visible-error-flow-light.svg">
+</picture>
 
 **How I spotted it was a length cap (nobody tells you).** The verbose error echoes the
 query it tried to run, so I could see how much of my input survived. The giveaway was

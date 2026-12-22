@@ -35,6 +35,11 @@ only when my condition is true, and "error vs. no error" becomes my yes/no answe
 The bigger lesson: blind SQLi is just hunting for *any* observable difference
 between true and false. Last lab it was page content, here it's an HTTP error.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/conditional-errors-flow-dark.svg">
+  <img alt="The error oracle. A CASE expression divides by zero only when my condition is true, so a true test crashes the query into an HTTP 500 and a false test returns a normal 200. The query result is never shown; error versus no error is the only yes/no signal." src="images/conditional-errors-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Build an error I can switch on and off
@@ -132,6 +137,11 @@ first character came back `3`.)
 
 20 positions times 36 characters is 720 requests. Not by hand. This is Intruder's
 whole reason to exist.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/conditional-errors-extract-flow-dark.svg">
+  <img alt="Turning the error oracle into the password. Each request asks SUBSTR(password,1,1)='a', one character at a time. Burp Intruder sweeps 20 positions against 36 guesses in a cluster-bomb attack, I sort by status so every 500 stands out as a hit, and the admin password comes out character by character: position from payload 1, letter from payload 2." src="images/conditional-errors-extract-flow-light.svg">
+</picture>
 
 1. Send the working request to **Intruder**.
 2. **Clear §**, then mark **two** payload positions:
