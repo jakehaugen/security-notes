@@ -113,3 +113,18 @@ The fix is to stop answering the two questions differently.
   so Intruder runs free. Real logins should not.
 - **The same rule covers registration and password reset.** Anywhere the app says
   "that username is taken" or "no account with that email", it is leaking the same list.
+
+---
+
+## A note from the design side
+
+There's a real design tension buried in this one. Two specific error messages,
+"Invalid username" and "Incorrect password," are good UX. They tell the user exactly
+what to fix instead of leaving them stuck on a vague "login failed," and I've shipped
+that pattern plenty of times for that reason. But those two precise messages are also
+what let me confirm which usernames are real. The app answers "does this account
+exist" out loud.
+
+The security fix is one deliberately vaguer message for both cases, "invalid username
+or password," which is slightly worse UX on purpose. A small bit of friction for the
+honest user, traded for not handing an attacker a confirmed list of accounts.

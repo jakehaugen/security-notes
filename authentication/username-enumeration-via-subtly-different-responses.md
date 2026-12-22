@@ -160,3 +160,18 @@ The fix is the same as the easier lab, it just has to be more careful.
   free. Real logins should not.
 - **The same rule covers registration and password reset.** Anywhere the app says "that
   username is taken" or "no account with that email," it is leaking the same list.
+
+---
+
+## A note from the design side
+
+This one is a quieter design lesson than its sibling. Here the two error messages were
+meant to be identical, and almost were. A single trailing period, left on one of the
+two code paths, was enough to leak the valid username. Microcopy is a design
+responsibility, and "make both errors say the same thing" has to mean byte-for-byte the
+same, down to punctuation.
+
+The moment that same message gets written or rendered in two separate places, the two
+copies can drift, and a one-character drift is a working oracle. The safer pattern is
+one shared string for the failure, rendered from a single source, so there is no second
+copy to fall out of sync.
