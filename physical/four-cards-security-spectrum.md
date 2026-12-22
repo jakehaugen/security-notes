@@ -128,6 +128,11 @@ all four cards.
 The pattern is always the same: when the card is solid, stop attacking the card and
 look at the system around it.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/access-control-flow-dark.svg">
+  <img alt="A badge tap goes through a chain: a strong card whose crypto holds, the reader that checks it, the cable it reports over with no authentication, and the controller that opens the door. Four ways around it that never break the card: a relay forwards the live card, a downgrade uses an old weak card the reader still accepts, an ESPKey implant on the cable replays the decoded ID, and tailgating just follows someone in. These are from my reading, not something I did." src="images/access-control-flow-light.svg">
+</picture>
+
 - **Downgrade.** Many readers accept more than one kind of card at once, because a
   building is halfway through upgrading and the old cards still need to work. If a
   reader takes a strong card *and* an old weak one, you clone the weak one and the
