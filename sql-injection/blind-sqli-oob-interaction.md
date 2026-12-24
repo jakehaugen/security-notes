@@ -36,6 +36,11 @@ that hands me a unique subdomain and logs any DNS or HTTP interaction it
 receives. DNS is the most reliable choice here, because most networks let DNS out
 freely.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/oob-interaction-flow-dark.svg">
+  <img alt="The path that worked, as a system. In Burp I send the payload, the web app runs the tracking query, the Oracle database fetches my URL, public DNS resolves my subdomain, and the hit lands at Burp Collaborator, which is my own server. The in-band HTTP response never changes and carries no signal, so the DNS hit is the whole proof." src="images/oob-interaction-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Get a Collaborator address

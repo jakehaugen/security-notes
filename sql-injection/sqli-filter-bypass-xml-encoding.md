@@ -31,6 +31,11 @@ entity back to `S` *before* the SQL engine ever sees it, so the database runs a
 perfectly normal `SELECT`. The filter and the database are reading two different
 versions of the same string.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/filter-bypass-flow-dark.svg">
+  <img alt="One request read two ways. The encoded value 1 &#x53;ELECT reaches the filter, which finds no SELECT to block; the XML parser then decodes &#x53; back to S, so the database runs a normal SELECT and the users table returns the admin row. The same keyword sent plain is blocked at the filter, shown as a branch. The decoding happens after the filter, so the filter never sees SELECT." src="images/filter-bypass-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Confirm the filter, then slip past it

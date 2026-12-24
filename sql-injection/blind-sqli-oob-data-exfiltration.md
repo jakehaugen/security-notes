@@ -25,6 +25,11 @@ existed. This time the lookup has to carry something: the administrator's
 password. The move is to make that password part of the hostname the database
 looks up, so it comes back to me inside the lookup itself.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/oob-exfil-flow-dark.svg">
+  <img alt="Carrying the password out over DNS. The injection joins two pieces with a double pipe: the SELECT that returns the data, and my own domain after it, forming a hostname like <password>.YOUR-ID.oastify.com. Oracle looks that hostname up, Burp Collaborator logs the full name including the password, and I log in as administrator." src="images/oob-exfil-flow-light.svg">
+</picture>
+
 ---
 
 ## Step 1. Re-confirm the out-of-band channel
