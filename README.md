@@ -33,6 +33,7 @@ reusable template at the end. If any of it helps someone else starting out, grea
 - [Username enumeration via response timing](authentication/username-enumeration-via-response-timing.md) (Dec 21, 2026)
 - [Broken brute-force protection, IP block](authentication/broken-brute-force-protection-ip-block.md) (Dec 21, 2026)
 - [2FA simple bypass](authentication/2fa-simple-bypass.md) (Dec 24, 2026)
+- [Username enumeration via account lock](authentication/username-enumeration-via-account-lock.md) (Dec 25, 2026)
 
 ### Physical / RFID
 - [Cloning a MIFARE Classic membership card](physical/cloning-a-mifare-classic-membership-card.md) (Dec 19, 2026)
