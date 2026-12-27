@@ -115,6 +115,8 @@ all 100 guesses.
    - **Add prefix** → `carlos:`
    - **Encode** → `Base64-encode`
 
+![Burp Intruder payload settings. The payload position wraps the stay-logged-in cookie value, the password list is loaded, and three payload-processing rules are set in order: Hash MD5, Add prefix carlos:, Base64-encode.](images/stay-logged-in-intruder-setup.png)
+
 Each password now becomes `base64( "carlos:" + md5(password) )` before it's sent, which is the
 exact format the server issues. I started the attack and sorted the results by **status code**.
 
