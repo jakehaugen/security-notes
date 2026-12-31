@@ -56,6 +56,11 @@ I reconnected the Mac so it would renegotiate with PMF, then ran the exact same 
 
 PMF protects management frames like deauth. But not every disruption attack uses a protected frame. I left PMF set to Required and tried three more attacks against the same network. To measure them objectively instead of eyeballing a spinner, I ran a continuous `ping` to the router during each one, so the effect shows up as jumps in round-trip time and as dropped packets.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/pmf-wall-dark.svg">
+  <img alt="What PMF stops and what it slips past on lab-5, which has PMF set to Required. A deauth is a management frame, so PMF blocks it. Beacon attacks, meaning the channel-switch and quiet-time attacks, ride unprotected beacon frames, so they get through. The beacon attacks reach my Mac on lab-5 and knock it offline. Assoc sleep reached the client but did nothing." src="images/pmf-wall-light.svg">
+</picture>
+
 ### Attack 2: Channel Switch
 
 A Channel Switch Announcement normally lets an AP tell its clients "move to a new channel." The catch is that this announcement rides in beacon frames, and beacons are not protected by PMF. So a forged channel-switch can send clients chasing a channel the real AP is not on.
