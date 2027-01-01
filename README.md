@@ -47,6 +47,8 @@ reusable template at the end. If any of it helps someone else starting out, grea
 ### Wireless
 - [Knocking my own devices off WiFi with a deauth](wireless/deauthing-my-own-devices.md) (Dec 20, 2026)
 - [Which WiFi attacks get past Protected Management Frames](wireless/which-wifi-attacks-get-past-pmf.md) (Dec 31, 2026)
+- [Capturing and cracking my own WPA2 handshake](wireless/capturing-and-cracking-a-wpa2-handshake.md) (Dec 31, 2026)
+- [What WiFi probe requests leak](wireless/what-wifi-probe-requests-leak.md) (Dec 31, 2026)
 
 ### Coming next
 As I get through more of the Academy, I'll add writeups under each topic:
